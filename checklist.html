@@ -62,7 +62,7 @@ td.by{width:5.6em}
 .sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .sign div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:72px}
 .sign span{font-size:13px;color:var(--muted)}
-.dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--p3f);background:var(--p3b);border-radius:5px;padding:0 6px;text-decoration:none;vertical-align:2px}.toplink{margin:0 0 10px;font-size:14px}.note{font-size:13px;color:var(--muted);margin-top:14px}
+.dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--p3f);background:var(--p3b);border-radius:5px;padding:0 6px;text-decoration:none;vertical-align:2px}.ck.gate.need::after{content:'先に単元1でLPを全部開く';display:block;font-size:11px;color:var(--p1f);line-height:1.3}.toplink{margin:0 0 10px;font-size:14px}.note{font-size:13px;color:var(--muted);margin-top:14px}
 @media(max-width:700px){
  .fields{grid-template-columns:1fr}
  thead{display:none}
@@ -88,7 +88,7 @@ td.by{width:5.6em}
  body{background:#fff;font-size:10.5pt}
  .wrap{padding:0;max-width:none}
  h1{font-size:19pt}.lead,.legend{font-size:9pt;margin-bottom:8px}
- .sample,.open,.dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--p3f);background:var(--p3b);border-radius:5px;padding:0 6px;text-decoration:none;vertical-align:2px}.toplink{display:none}
+ .sample,.open,.dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--p3f);background:var(--p3b);border-radius:5px;padding:0 6px;text-decoration:none;vertical-align:2px}.ck.gate.need::after{content:'先に単元1でLPを全部開く';display:block;font-size:11px;color:var(--p1f);line-height:1.3}.toplink{display:none}
  .fields div{min-height:40px;padding:4px 8px}
  table{border-radius:0;font-size:9.5pt}
  .chap{break-inside:avoid}
@@ -199,8 +199,11 @@ td.by{width:5.6em}
  const qrs=[["1", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/1.html"], ["2", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/4.html"], ["3", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/7.html"], ["4", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/11.html"], ["5", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/19.html"], ["6", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/22.html"], ["7", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/26.html"], ["8", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/30.html"], ["9", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/34.html"], ["10", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/37.html"], ["11", "https://takumioceandesign-prog.github.io/gyomu-manual-804151d1-/u/38.html"]];
  try{ if(window.QRCode){ for(const [id,url] of qrs){ const el=document.getElementById('qr'+id); if(el) new QRCode(el,{text:url,width:88,height:88,correctLevel:QRCode.CorrectLevel.M}); } } }catch(e){}
  const K=(c)=>'chk:'+c.dataset.u+':'+c.dataset.k;
+ const LPS=["https://mobiloan.jp", "https://lp01.mobiloan.jp", "https://mobiloan.jp/lp/lp3/google/", "https://mobiloan.jp/lp04/", "https://niconori.jp/netsales_24", "https://2525direct.jp/car-lease/", "https://kuruma-0.com/lp-n-22/", "https://caryell.jp"];
+ const lpDone=()=>{try{return LPS.every(h=>localStorage.getItem('lp:'+h)||localStorage.getItem('lp:'+h+'/'));}catch(e){return false}};
+ for(const c of document.querySelectorAll('td.ck[data-u="1"][data-k="a"]')){c.classList.add('gate');c.title='単元1のページでLPを全部開くと押せます';}
  for(const c of document.querySelectorAll('td.ck')){try{if(localStorage.getItem(K(c))) c.classList.add('on');}catch(e){}}
- document.addEventListener('click',ev=>{const c=ev.target.closest('td.ck'); if(!c) return; const on=c.classList.toggle('on'); try{on?localStorage.setItem(K(c),'1'):localStorage.removeItem(K(c));}catch(e){}});
+ document.addEventListener('click',ev=>{const c=ev.target.closest('td.ck'); if(!c) return; if(c.classList.contains('gate')&&!c.classList.contains('on')&&!lpDone()){c.classList.add('need');setTimeout(()=>c.classList.remove('need'),2200);return;} const on=c.classList.toggle('on'); try{on?localStorage.setItem(K(c),'1'):localStorage.removeItem(K(c));}catch(e){}});
 }
 </script>
 </body>

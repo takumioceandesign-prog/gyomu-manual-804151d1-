@@ -140,3 +140,7 @@ q.talk::before{content:"トーク例";display:block;font-size:12px;font-weight:7
 .src{font-size:13px;color:var(--muted);margin-top:16px}
 @media(max-width:600px){.proc>li{padding:52px 12px 12px}.proc>li::before{top:12px;left:12px}.calc th{width:auto;white-space:normal}}
 @media print{.copy,.ptoc{display:none}.proc>li,.script,.calc{break-inside:avoid}}
+.lpbox{width:18px;height:18px;margin:0 6px 0 0;vertical-align:-3px;accent-color:var(--accent)}
+a.ext{overflow-wrap:anywhere}
+.gatemsg{font-size:14px;font-weight:500;color:var(--p2f);background:var(--p2b);border-radius:8px;padding:8px 12px;margin:0 0 10px}
+.cks button:disabled{opacity:.45;cursor:not-allowed}
