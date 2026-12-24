@@ -99,6 +99,16 @@ for cid, snippet in DIAG.items():
     if hd:
         hd.insert_after(BeautifulSoup(snippet, 'html.parser'))
 
+# ---- 節の頭に画面つき手順書へのリンク ----
+MLINK = {'s2-2': [('kintone', 'kintone・Lステップの初期対応')], 's2-3': [('kintone', 'kintone・Lステップの初期対応')],
+         's3-4': [('premier', 'プレミア'), ('uss', 'USS'), ('reloan', 'リローン'), ('ict', 'ICT（ノレル）')],
+         's3-8': [('ict', 'ICT（ノレル）の審査と見積')]}
+for sid, links in MLINK.items():
+    h = soup.select_one(f'#{sid} > h3')
+    if h:
+        a = '／'.join(f'<a href="m/{s}.html">{n}</a>' for s, n in links)
+        h.insert_after(BeautifulSoup(f'<p class="mlink"><b>画面つき手順書</b>{a}</p>', 'html.parser'))
+
 # ---- はじめの説明を作り直す ----
 intro = soup.select_one('section.intro')
 roles_html = ''.join(

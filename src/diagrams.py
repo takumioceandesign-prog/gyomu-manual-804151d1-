@@ -24,7 +24,7 @@ REVIEW = '''<figure class="dg"><figcaption>図解：審査の順番（3-1）。�
 <div class="fork"><div class="yes">可決 → 報告して終了</div><div class="no">否決 ↓</div></div>
 <div class="node n3"><p class="day">3日目</p><b>ICT（ノレル）へ送客</b><span>CICに載らないので信用回復にはならない</span></div>
 </div>
-<p class="dnote">画面つきの手順書：<a href="m/premier.html">プレミア</a>／<a href="m/uss.html">USS</a>／<a href="m/reloan.html">リローン</a></p></figure>'''
+<p class="dnote">画面つきの手順書：<a href="m/premier.html">プレミア</a>／<a href="m/uss.html">USS</a>／<a href="m/reloan.html">リローン</a>／<a href="m/ict.html">ICT（ノレル）</a></p></figure>'''
 
 CLAIM = '''<figure class="dg"><figcaption>図解：納車後に「不具合がある」と連絡が来たとき（11-3〜11-5）</figcaption>
 <ol class="dsteps">
@@ -42,7 +42,8 @@ DIAG = {
  'c1': FUNNEL,
  'c2': steps('初期対応の流れ（2-1・2-2）。ゴールは、審査に出せる状態を最短で作ること', [
     ('連絡する', 'その源泉の名乗りを使う'), ('審査不安を聞く', '4W1H1Rで'), ('情報取得', '運転免許証の番号など、審査に必要な最低限の情報'),
-    ('kintoneに入力', '入力ルールのとおり'), ('審査へ', '3章の順番で')]),
+    ('kintoneに入力', '入力ルールのとおり'), ('審査へ', '3章の順番で')],
+    '画面つきの手順書：<a href="m/kintone.html">kintone・Lステップの初期対応</a>'),
  'c3': REVIEW,
  'c4': steps('商談の流れ（4-4〜4-14）。1回目の商談で「あなたから買う」と言ってもらう', [
     ('可決', ''), ('30分以内に電話', 'つながらなければSMSとLINE'), ('日程を決める', 'LINEで3候補'),

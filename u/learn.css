@@ -151,3 +151,11 @@ a.ext{overflow-wrap:anywhere}
 .bar{background:#0f2747;border-bottom:0}
 .bar a{color:#fff}
 .bar span{color:#b9c7dc}
+
+.mbanner{background:#eef4fb;border:1px solid #c9dbf0;border-radius:12px;padding:14px 18px;margin:-12px 0 26px}
+.mbanner b{display:block;color:#1d5ea8;font-weight:700;font-size:16px}
+.mbanner span{display:block;font-size:13px;color:#4b5563;margin:2px 0 8px}
+.mbanner p{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.mbanner a{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #1d5ea8;color:#1d5ea8;font-weight:700;font-size:14px;text-decoration:none}
+.mbanner a:hover{background:#1d5ea8;color:#fff}
+@media print{.mbanner{display:none}}

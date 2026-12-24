@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>ICT（ノレル）の審査と見積｜手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 画面の横に置いて、上から順に操作していく作業手順書。
+IDEA: 家電やソフトの取扱説明書。左に手順、右にその画面。画面の①②と説明の①②が対応する。
+PICTURE: 各STEPの画面写真。押す所・入れる所は元の赤枠のまま。
+COLOUR and TYPE: 紺 #0f2747・青 #1d5ea8・白。注意は赤、ポイントは青。Zen Kaku Gothic New + Noto Sans JP。
+LAYOUT: 表紙帯 → 概要（目的・時間・用意するもの）→ 手順の目次 → STEP 1〜12（左に説明、右に画面）→ 次にやること。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0f131a);--surface:light-dark(#fff,#161c26);--ink:light-dark(#172030,#e5eaf1);--muted:light-dark(#5b6678,#9ba7b9);--line:light-dark(#dce2ea,#283244);--accent:light-dark(#1d5ea8,#82b2ef);--aw:light-dark(#e8eff9,#1a2840);--navy:light-dark(#0f2747,#0b1830);--red:light-dark(#b42318,#f2a3a3);--redb:light-dark(#fdecea,#3d1a1a);--yel:#ffd34d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;gap:14px;align-items:center;padding:0 max(4vw,14px);min-height:50px;font-size:14px}
+.bar a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}.bar span{flex:1;color:#b9c7dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover{background:var(--navy);color:#fff;padding:20px max(4vw,14px) 36px}
+.in{max-width:1140px;margin:0 auto}
+.cover .k{margin:0;color:#9fc0ec;font-weight:700;font-size:14px}
+h1{margin:4px 0 8px;font:900 clamp(28px,5vw,44px)/1.15 "Zen Kaku Gothic New",sans-serif}
+.cover p.l{margin:0;color:#c9d5e6;max-width:60ch}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-18px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 2px 10px rgba(15,39,71,.07)}
+.sum b{display:block;font-size:13px;color:var(--muted)}.sum span{font-weight:700}
+main{padding:0 max(4vw,14px) 60px}
+.toc{margin:22px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.toc h2{margin:0 0 8px;font:700 16px "Zen Kaku Gothic New",sans-serif}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.toc a{display:flex;gap:8px;text-decoration:none;color:var(--ink);font-size:14px;padding:4px 0}
+.toc a span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--aw);color:var(--accent);font-weight:700;font-size:12px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:18px;scroll-margin-top:64px}
+.sn{margin:0;font-weight:900;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.step h2{margin:2px 0 12px;font:900 22px/1.35 "Zen Kaku Gothic New",sans-serif;text-wrap:pretty}
+ul.do{margin:0 0 10px;padding:0;list-style:none;counter-reset:d}
+ul.do li{counter-increment:d;position:relative;padding:6px 0 6px 34px;border-top:1px solid var(--line)}
+ul.do li:first-child{border-top:0}
+ul.do li::before{content:counter(d);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+dl.fields{margin:0 0 10px;display:grid;gap:8px}
+dl.fields div{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:10px;padding:8px 12px}
+dt{font-weight:700;display:flex;gap:6px;align-items:baseline}dd{margin:0}
+.mk{color:var(--red);font-weight:900}
+.after{margin:6px 0 10px;font-weight:700}
+.note{margin:8px 0 0;padding:10px 14px;border-radius:10px;font-size:15px}
+.note b{display:block;font-size:13px}
+.note.warn{background:var(--redb);color:var(--red)}
+.note.info{background:var(--aw)}.note.info b{color:var(--accent)}
+table.res{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}
+.res th,.res td{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.res thead th{border-top:0;font-size:13px;color:var(--muted)}.res tbody th{white-space:nowrap}
+.pic{display:grid;gap:12px}
+figure{margin:0}
+figure a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.next{margin-top:22px;background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px}
+.next h2{margin:0 0 6px;font:900 20px "Zen Kaku Gothic New",sans-serif}.next ul{margin:0;padding-left:1.2em}.next a{color:#fff}
+.src{font-size:13px;color:var(--muted);margin-top:16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.toc ol{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl.fields div{grid-template-columns:minmax(0,1fr)}.step{padding:16px}}
+@media print{.bar,.toc{display:none}.cover{background:none;color:#000}.cover p.l,.cover .k{color:#000}.step{break-inside:avoid;border:1px solid #999}.next{background:none;color:#000;border:1px solid #000}.next a{color:#000}}
+
+.step.nopic{grid-template-columns:minmax(0,1fr)}
+.sib{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sib a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
+.sib a[aria-current]{background:#fff;color:#0f2747}
+</style></head>
+<body>
+<header class="bar"><a href="../index.html">ホーム</a><span>3章 審査〜可決 ／ 手順書</span><a href="../manual.html#s3-8">全文で見る</a></header>
+<div class="cover"><div class="in">
+ <p class="k">3章 審査〜可決 ／ 手順書</p>
+ <h1>ICT（ノレル）の審査と見積</h1>
+ <p class="l">リローンまで否決になった方の最後の受け皿です。前半（STEP1〜5）が仮審査、後半（STEP6〜12）が可決後の見積づくりです。</p>
+ <nav class="sib" aria-label="ほかの手順書"><a href="kintone.html">kintone初期対応</a><a href="premier.html">プレミアの仮審査</a><a href="uss.html">USSの仮審査</a><a href="reloan.html">リローンの仮審査</a><a href="ict.html" aria-current="page">ICT（ノレル）</a></nav>
+</div></div>
+<main><div class="in">
+ <div class="sum"><div><b>使う場面</b><span>リローンも否決のとき</span></div><div><b>結果が出る時期</b><span>ICTの電話ヒアリング（11〜19時）のあと</span></div><div><b>用意するもの</b><span>お客様の免許証の情報、勤務先・年収など。見積ではAIS評価書か出品表、見積書</span></div></div>
+ <nav class="toc" aria-label="手順の目次"><h2>手順</h2><ol><li><a href="#step1"><span>1</span>申し込む前に確認する</a></li><li><a href="#step2"><span>2</span>お客様に案内文を送る</a></li><li><a href="#step3"><span>3</span>かんたん審査フォームを入力する</a></li><li><a href="#step4"><span>4</span>「電話連絡許可」をOKにする</a></li><li><a href="#step5"><span>5</span>ステータスで結果を見る</a></li><li><a href="#step6"><span>6</span>見積を作り始める</a></li><li><a href="#step7"><span>7</span>車両基本情報を入れる</a></li><li><a href="#step8"><span>8</span>車両価格を入れる</a></li><li><a href="#step9"><span>9</span>登録諸費用・リサイクル料金を入れる</a></li><li><a href="#step10"><span>10</span>税金・保険を入れ、見積書PDFを添付する</a></li><li><a href="#step11"><span>11</span>「契約書作成依頼」を押す</a></li><li><a href="#step12"><span>12</span>見積書の審査結果を見る</a></li></ol></nav>
+ <section class="step nopic" id="step1"><div class="txt"><p class="sn">STEP 1</p><h2>申し込む前に確認する</h2><ul class="do"><li>リローンまで否決になった方が対象（審査の順番は プレミア → リローン → ICT）</li><li>車の条件：国産車のみ（レクサス除く）、10年落ち以内、10万km以下、2000ccまで、AT限定</li><li>使えない車：スポーツカー・クーペ・セダン・軽トラ・改造車・電気自動車。アルファード、ヴェルファイア、ハイエース2.0ガソリンは2000cc超でも可</li><li>使えない方：20歳未満・68歳以上、定住権・永住権がない方（在留期間中の契約なら可）、債務整理の予定・手続き中の方、ICTで未払い歴のある方など</li></ul><p class="note info"><b>ポイント</b>ICT（ノレル）はガリバーの子会社ICTのリース商品。CICに載らないので、信用回復にはならない</p><p class="note warn"><b>注意</b>法人契約、業務用ナンバー（黒・緑）、輸入車は契約できない</p></div></section><section class="step nopic" id="step2"><div class="txt"><p class="sn">STEP 2</p><h2>お客様に案内文を送る</h2><ul class="do"><li>お客様にICTの案内文を送る</li><li>希望される方からは「リース希望」と返信が来る。返信が来てから申し込む</li><li>このあとお客様にSMSが届き、規約に同意するとICTから電話が入る（11〜19時）ことを先に伝えておく</li></ul><p class="note warn"><b>注意</b>ICTからの電話に出ないと審査が進まない。電話が来る時間帯をはっきり伝える</p></div></section><section class="step" id="step3"><div class="txt"><p class="sn">STEP 3</p><h2>かんたん審査フォームを入力する</h2><dl class="fields"><div><dt>見積番号</dt><dd>空欄のまま</dd></div><div><dt>担当者名・担当者連絡先</dt><dd>自分の名前と連絡先</dd></div><div><dt>個人情報</dt><dd>免許証と同じ漢字・読みで入れる。免許証番号は12桁</dd></div><div><dt>居住年数・勤続年数</dt><dd>「か月」は切り上げ（5年1か月→6年）</dd></div><div><dt>クレジットカード</dt><dd>デビット・プリペイド、枠が10万円未満のカードは「持っていない」</dd></div><div><dt>派遣社員</dt><dd>派遣元の会社で入力し、出向・派遣を「有」にする</dd></div></dl><p class="after">最後に同意して「審査申込する」を押す。</p></div><div class="pic"><figure><a href="../img/ict/01.jpg" target="_blank" rel="noopener"><img src="../img/ict/01.jpg" alt="かんたん審査フォーム（入力例は架空）" loading="lazy"></a><figcaption>かんたん審査フォーム（入力例は架空）</figcaption></figure></div></section><section class="step nopic" id="step4"><div class="txt"><p class="sn">STEP 4</p><h2>「電話連絡許可」をOKにする</h2><ul class="do"><li>ノレルの管理システムで、申し込んだお客様の「詳細」を開く</li><li>「電話連絡許可」をOKにして「更新する」を押す</li></ul><p class="note warn"><b>注意</b>ここを忘れると、ICTからお客様に電話が入らない</p></div></section><section class="step" id="step5"><div class="txt"><p class="sn">STEP 5</p><h2>ステータスで結果を見る</h2><dl class="fields"><div><dt>スコア410以上</dt><dd>新車・中古車とも可</dd></div><div><dt>409〜308</dt><dd>中古車のみ</dd></div><div><dt>307以下</dt><dd>ZOOM面談で個別判断</dd></div></dl><table class="res"><thead><tr><th>表示</th><th>次にやること</th></tr></thead><tbody><tr><th>審査規約同意待ち</th><td>お客様がSMSの規約に同意するのを待つ。同意を促す</td></tr><tr><th>ヒアリング待ち</th><td>ICTからお客様に電話が入るのを待つ</td></tr><tr><th>ヒアリングNG</th><td>否決として扱う</td></tr><tr><th>見積作成可能</th><td>可決。与信枠（車両代金）を確認してクローザーへ報告する</td></tr></tbody></table></div><div class="pic"><figure><a href="../img/ict/02.jpg" target="_blank" rel="noopener"><img src="../img/ict/02.jpg" alt="「見積作成可能」になれば可決。与信枠もここで見る" loading="lazy"></a><figcaption>「見積作成可能」になれば可決。与信枠もここで見る</figcaption></figure><figure><a href="../img/ict/03.jpg" target="_blank" rel="noopener"><img src="../img/ict/03.jpg" alt="否決のときは提供可能サービスが「サービス提供不可」" loading="lazy"></a><figcaption>否決のときは提供可能サービスが「サービス提供不可」</figcaption></figure></div></section><section class="step" id="step6"><div class="txt"><p class="sn">STEP 6</p><h2>見積を作り始める</h2><ul class="do"><li>審査一覧で、案件ステータスが「見積作成可能」のお客様の「新規見積」を押す</li><li>「どちらで見積を作成しますか？」で「中古車」を選ぶ</li></ul><p class="note info"><b>ポイント</b>見積はクローザーが車を決めてから作る。AAで買う車は評価点3.5以上</p></div><div class="pic"><figure><a href="../img/ict/04.jpg" target="_blank" rel="noopener"><img src="../img/ict/04.jpg" alt="審査一覧で「新規見積」を押す（顧客名・電話番号は黒塗り）" loading="lazy"></a><figcaption>審査一覧で「新規見積」を押す（顧客名・電話番号は黒塗り）</figcaption></figure><figure><a href="../img/ict/05.jpg" target="_blank" rel="noopener"><img src="../img/ict/05.jpg" alt="「中古車」を選ぶ" loading="lazy"></a><figcaption>「中古車」を選ぶ</figcaption></figure></div></section><section class="step" id="step7"><div class="txt"><p class="sn">STEP 7</p><h2>車両基本情報を入れる</h2><ul class="do"><li>メーカー、車種、販売開始時期、型式を入れると、グレードが表示される</li><li>グレードが見つからないときは、同じ排気量のもので作り、ICTの全体チャットで共有する</li><li>外装・内装の評価点、走行距離を入れる</li><li>車両品質証明書の欄に、AIS評価書（ワンプラなら出品表）を添付する</li></ul><p class="note warn"><b>注意</b>評価点が当日に修正されたときは、修正内容の詳細と、変更後の出品票の2点を必ず出す</p></div><div class="pic"><figure><a href="../img/ict/06.jpg" target="_blank" rel="noopener"><img src="../img/ict/06.jpg" alt="メーカー・車種・販売開始時期・型式を入れる" loading="lazy"></a><figcaption>メーカー・車種・販売開始時期・型式を入れる</figcaption></figure><figure><a href="../img/ict/07.jpg" target="_blank" rel="noopener"><img src="../img/ict/07.jpg" alt="グレード・評価点・走行距離。AIS評価のわかるものを添付" loading="lazy"></a><figcaption>グレード・評価点・走行距離。AIS評価のわかるものを添付</figcaption></figure><figure><a href="../img/ict/08.jpg" target="_blank" rel="noopener"><img src="../img/ict/08.jpg" alt="ワンプラの場合は出品表を添付" loading="lazy"></a><figcaption>ワンプラの場合は出品表を添付</figcaption></figure></div></section><section class="step" id="step8"><div class="txt"><p class="sn">STEP 8</p><h2>車両価格を入れる</h2><ul class="do"><li>車両本体価格（税込）を入れる。消費税は自動で入る</li></ul><p class="note warn"><b>注意</b>与信枠を超える見積は作れない。超える車を希望されたら上長に相談する（ZOOM面談で枠が上がることがある）</p><p class="note warn"><b>注意</b>市場相場と大きく違う価格は否認される</p></div><div class="pic"><figure><a href="../img/ict/09.jpg" target="_blank" rel="noopener"><img src="../img/ict/09.jpg" alt="車両価格。右側に月額リース料が出る" loading="lazy"></a><figcaption>車両価格。右側に月額リース料が出る</figcaption></figure></div></section><section class="step" id="step9"><div class="txt"><p class="sn">STEP 9</p><h2>登録諸費用・リサイクル料金を入れる</h2><ul class="do"><li>登録諸費用の必須項目をすべて入れる</li><li>リサイクル料金を入れる</li></ul><p class="note warn"><b>注意</b>諸費用はシステム上25万円までしか入らない。超える分は車両本体価格で調整する（総額で見るので審査に影響なし）</p><p class="note info"><b>ポイント</b>フロン類が0円のときは0円が入れられないため、シュレッダーダスト料金を1円減らして、フロン類に1円入れ、総額を合わせる</p></div><div class="pic"><figure><a href="../img/ict/10.jpg" target="_blank" rel="noopener"><img src="../img/ict/10.jpg" alt="登録諸費用の欄" loading="lazy"></a><figcaption>登録諸費用の欄</figcaption></figure><figure><a href="../img/ict/11.jpg" target="_blank" rel="noopener"><img src="../img/ict/11.jpg" alt="リサイクル料金の欄" loading="lazy"></a><figcaption>リサイクル料金の欄</figcaption></figure></div></section><section class="step" id="step10"><div class="txt"><p class="sn">STEP 10</p><h2>税金・保険を入れ、見積書PDFを添付する</h2><ul class="do"><li>自賠責保険・重量税を入れる</li><li>「他システム見積PDF」に、該当車両の見積書を添付する</li><li>「入力内容を確認」を押して保存する</li></ul></div><div class="pic"><figure><a href="../img/ict/12.jpg" target="_blank" rel="noopener"><img src="../img/ict/12.jpg" alt="税金・保険と、他システム見積PDFの添付" loading="lazy"></a><figcaption>税金・保険と、他システム見積PDFの添付</figcaption></figure></div></section><section class="step" id="step11"><div class="txt"><p class="sn">STEP 11</p><h2>「契約書作成依頼」を押す</h2><ul class="do"><li>見積一覧を開き、作った見積の「契約書作成依頼」を押す</li></ul><p class="note warn"><b>注意</b>このボタンが見積審査・本審査のきっかけになる。押し忘れると契約に進まない</p></div><div class="pic"><figure><a href="../img/ict/13.jpg" target="_blank" rel="noopener"><img src="../img/ict/13.jpg" alt="見積一覧の「契約書作成依頼」（顧客名は黒塗り）" loading="lazy"></a><figcaption>見積一覧の「契約書作成依頼」（顧客名は黒塗り）</figcaption></figure></div></section><section class="step" id="step12"><div class="txt"><p class="sn">STEP 12</p><h2>見積書の審査結果を見る</h2><table class="res"><thead><tr><th>表示</th><th>次にやること</th></tr></thead><tbody><tr><th>承認</th><td>お客様にLINEで案内する</td></tr><tr><th>否認（上限総額〇万円まで）</th><td>その金額に合わせて車を選び直す</td></tr><tr><th>否認（最終審査でZOOM面談が必要）</th><td>お客様にZOOM面談の案内をする</td></tr></tbody></table><p class="note info"><b>ポイント</b>本審査に通ったら、ICTの許可が出てからAAで落札する。納車前にキャンセルになると、AAで仕入れた分は販売店の負担になる</p></div><div class="pic"><figure><a href="../img/ict/14.jpg" target="_blank" rel="noopener"><img src="../img/ict/14.jpg" alt="上が承認、下が否認の例" loading="lazy"></a><figcaption>上が承認、下が否認の例</figcaption></figure></div></section>
+ <section class="next"><h2>終わったら</h2><ul><li>可決（見積作成可能）したら、可決報告テンプレートでクローザーへ報告する（<a href="../manual.html#s3-9">3-9</a>）</li><li>契約後：申込金（リース料2か月分）を契約書発行から14日以内に振込。初回引き落としは登録日の翌々月5日</li><li>契約書・引落口座の登録・申込金の3点がそろったら納車手続きへ（<a href="../manual.html#s3-8">3-8</a>）</li></ul></section>
+ <p class="src">元にした資料：ICT社のオペレーションフロー資料と、全文3-4-5・3-8。画面は資料から切り出したものです。お客様の名前・電話番号、担当者の電話番号・免許証番号などは黒塗りしています。ログインID・パスワードは載せていません。ICTの内容は木村マネージャーから最新版をもらって差し替える予定です。</p>
+</div></main>
+</body></html>
