@@ -1,0 +1,65 @@
+
+/*
+VOICE: 画面の横に置いて、上から順に操作していく作業手順書。
+IDEA: 家電やソフトの取扱説明書。左に手順、右にその画面。画面の①②と説明の①②が対応する。
+PICTURE: 各STEPの画面写真。押す所・入れる所は元の赤枠のまま。
+COLOUR and TYPE: 紺 #0f2747・青 #1d5ea8・白。注意は赤、ポイントは青。Zen Kaku Gothic New + Noto Sans JP。
+LAYOUT: 表紙帯 → 概要（目的・時間・用意するもの）→ 手順の目次 → STEP 1〜12（左に説明、右に画面）→ 次にやること。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0f131a);--surface:light-dark(#fff,#161c26);--ink:light-dark(#172030,#e5eaf1);--muted:light-dark(#5b6678,#9ba7b9);--line:light-dark(#dce2ea,#283244);--accent:light-dark(#1d5ea8,#82b2ef);--aw:light-dark(#e8eff9,#1a2840);--navy:light-dark(#0f2747,#0b1830);--red:light-dark(#b42318,#f2a3a3);--redb:light-dark(#fdecea,#3d1a1a);--yel:#ffd34d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;gap:14px;align-items:center;padding:0 max(4vw,14px);min-height:50px;font-size:14px}
+.bar a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}.bar span{flex:1;color:#b9c7dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover{background:var(--navy);color:#fff;padding:20px max(4vw,14px) 36px}
+.in{max-width:1140px;margin:0 auto}
+.cover .k{margin:0;color:#9fc0ec;font-weight:700;font-size:14px}
+h1{margin:4px 0 8px;font:900 clamp(28px,5vw,44px)/1.15 "Zen Kaku Gothic New",sans-serif}
+.cover p.l{margin:0;color:#c9d5e6;max-width:60ch}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-18px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 2px 10px rgba(15,39,71,.07)}
+.sum b{display:block;font-size:13px;color:var(--muted)}.sum span{font-weight:700}
+main{padding:0 max(4vw,14px) 60px}
+.toc{margin:22px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.toc h2{margin:0 0 8px;font:700 16px "Zen Kaku Gothic New",sans-serif}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.toc a{display:flex;gap:8px;text-decoration:none;color:var(--ink);font-size:14px;padding:4px 0}
+.toc a span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--aw);color:var(--accent);font-weight:700;font-size:12px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:18px;scroll-margin-top:64px}
+.sn{margin:0;font-weight:900;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.step h2{margin:2px 0 12px;font:900 22px/1.35 "Zen Kaku Gothic New",sans-serif;text-wrap:pretty}
+ul.do{margin:0 0 10px;padding:0;list-style:none;counter-reset:d}
+ul.do li{counter-increment:d;position:relative;padding:6px 0 6px 34px;border-top:1px solid var(--line)}
+ul.do li:first-child{border-top:0}
+ul.do li::before{content:counter(d);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+dl.fields{margin:0 0 10px;display:grid;gap:8px}
+dl.fields div{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:10px;padding:8px 12px}
+dt{font-weight:700;display:flex;gap:6px;align-items:baseline}dd{margin:0}
+.mk{color:var(--red);font-weight:900}
+.after{margin:6px 0 10px;font-weight:700}
+.note{margin:8px 0 0;padding:10px 14px;border-radius:10px;font-size:15px}
+.note b{display:block;font-size:13px}
+.note.warn{background:var(--redb);color:var(--red)}
+.note.info{background:var(--aw)}.note.info b{color:var(--accent)}
+table.res{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}
+.res th,.res td{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.res thead th{border-top:0;font-size:13px;color:var(--muted)}.res tbody th{white-space:nowrap}
+.pic{display:grid;gap:12px}
+figure{margin:0}
+figure a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.next{margin-top:22px;background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px}
+.next h2{margin:0 0 6px;font:900 20px "Zen Kaku Gothic New",sans-serif}.next ul{margin:0;padding-left:1.2em}.next a{color:#fff}
+.src{font-size:13px;color:var(--muted);margin-top:16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.toc ol{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl.fields div{grid-template-columns:minmax(0,1fr)}.step{padding:16px}}
+@media print{.bar,.toc{display:none}.cover{background:none;color:#000}.cover p.l,.cover .k{color:#000}.step{break-inside:avoid;border:1px solid #999}.next{background:none;color:#000;border:1px solid #000}.next a{color:#000}}
+
+.step.nopic{grid-template-columns:minmax(0,1fr)}
+.sib{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sib a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
+.sib a[aria-current]{background:#fff;color:#0f2747}
