@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>低与信 業務マニュアル（試作版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1f2b;--sub:#555d6b;--line:#cfd5de;--soft:#f3f5f8;--navy:#14284b;--accent:#1d5ea8;--warn:#b42318;--warnbg:#fdf0ee;--ok:#0f7a5a;--okbg:#ecf7f2;--ap:#1d5ea8;--cl:#0f7a5a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9ecf1;color:var(--ink);font:400 15.5px/1.85 "Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;font-size:13px}
+.bar a{color:#fff;text-decoration:none;font-weight:700}
+.bar .sp{flex:1;opacity:.75}
+.bar .trial{background:#ffd24d;color:#3a2a00;border-radius:4px;padding:2px 8px;font-weight:700}
+.sheet{max-width:880px;margin:28px auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(20,40,75,.06);padding:64px 72px}
+h1,h2,h3{font-family:"Noto Serif JP",serif;color:var(--navy);line-height:1.45}
+/* 表紙 */
+.cover{min-height:900px;display:flex;flex-direction:column;justify-content:space-between;border-top:14px solid var(--navy)}
+.cover .org{font-size:14px;color:var(--sub);letter-spacing:.2em}
+.cover h1{font-size:44px;margin:120px 0 8px;letter-spacing:.06em}
+.cover .subt{font-size:20px;color:var(--sub);margin:0}
+.cover .scope{margin-top:36px;font-size:15px;border-left:4px solid var(--navy);padding:4px 0 4px 16px;color:var(--sub)}
+.docinfo{border-collapse:collapse;width:100%;max-width:520px;font-size:14px}
+.docinfo th,.docinfo td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+.docinfo th{background:var(--soft);width:9em;font-weight:500}
+/* 見出し */
+.part-h{font-size:28px;margin:0 0 6px;padding-bottom:12px;border-bottom:3px double var(--navy)}
+.part-k{font-size:13px;letter-spacing:.2em;color:var(--sub);margin:0}
+h2{font-size:21px;margin:48px 0 14px;padding:6px 0 6px 14px;border-left:6px solid var(--navy);background:linear-gradient(90deg,var(--soft),#fff 70%)}
+h3{font-size:17px;margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:16px}
+/* 目次 */
+.toc{list-style:none;margin:0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.toc .no{width:4.5em;color:var(--sub);font-size:14px;flex:none}
+.toc .tt{flex:1}
+.toc .st{font-size:12px;color:var(--sub);white-space:nowrap}
+.toc .st.ok{color:var(--ok);font-weight:700}
+/* 表 */
+table.t{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 18px}
+table.t th,table.t td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+table.t thead th{background:var(--navy);color:#fff;font-weight:500;font-size:13.5px}
+table.t tbody th{background:var(--soft);font-weight:700;white-space:nowrap}
+table.t td.c{text-align:center;white-space:nowrap}
+.who{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;color:#fff;white-space:nowrap}
+.who.ap{background:var(--ap)}.who.cl{background:var(--cl)}
+.proc th:first-child{white-space:nowrap;width:3.6em}
+.proc td:first-child{width:3.6em;text-align:center;font-weight:700;color:var(--navy);font-size:16px}
+.proc td ul{margin:4px 0 0;padding-left:1.2em}
+.proc td li{margin:2px 0}
+.proc .ref{display:block;margin-top:6px;font-size:13px}
+/* 注意・ルール */
+.box{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:10px 0 18px;background:var(--soft)}
+.box .bh{display:block;font-weight:700;margin-bottom:4px}
+.box.warn{background:var(--warnbg);border-color:#f2c2bb}
+.box.warn .bh{color:var(--warn)}
+.box.ok{background:var(--okbg);border-color:#bfe3d2}
+.box.ok .bh{color:var(--ok)}
+.box ul{margin:0;padding-left:1.2em}
+dl.terms{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid var(--line)}
+dl.terms dt,dl.terms dd{margin:0;padding:9px 10px;border-bottom:1px solid var(--line)}
+dl.terms dt{font-weight:700;background:var(--soft)}
+/* フロー図 */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:10px 0 18px}
+.fs{display:grid;grid-template-columns:7em minmax(0,1fr);border:1.5px solid var(--navy);border-radius:6px;overflow:hidden;background:#fff}
+.fs .d{background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:6px}
+.fs .b{padding:10px 14px}
+.fs .b b{display:block;font-size:16px}
+.fs .b span{font-size:13.5px;color:var(--sub)}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 8px 7em;font-size:13.5px}
+.fa div{padding:6px 10px;border-radius:4px}
+.fa .y{background:var(--okbg);color:var(--ok);font-weight:700}
+.fa .n{background:var(--warnbg);color:var(--warn);font-weight:700}
+.overall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 6px;counter-reset:o}
+.overall div{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:4px;padding:8px 10px;font-size:13px;background:#fff}
+.overall div b{display:block;font-size:14px;color:var(--ink)}
+.overall .now{outline:2px solid var(--navy);outline-offset:1px}
+.legend{font-size:12.5px;color:var(--sub);margin:0 0 16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+pre.tmpl{white-space:pre-wrap;font:14px/1.8 "Noto Sans JP",sans-serif;background:#fff;border:1.5px dashed var(--line);border-radius:6px;padding:14px 18px;margin:6px 0 18px}
+.foot{font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+.pageno{text-align:right;font-size:12px;color:var(--sub);margin-top:40px}
+@media (max-width:760px){
+ body{font-size:15px}
+ .sheet{margin:0;padding:28px 18px;box-shadow:none;border-bottom:8px solid #e9ecf1}
+ .cover{min-height:auto}.cover h1{font-size:30px;margin-top:48px}
+ h2{font-size:18px}
+ .overall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fs{grid-template-columns:5em minmax(0,1fr)}.fa{margin-left:0}
+ dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dt{border-bottom:0}
+ table.t{display:block;overflow-x:auto}
+ table.proc,table.proc tbody,table.proc tr,table.proc td{display:block;width:100%}
+ table.proc thead{display:none}
+ table.proc tr{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;padding:8px 10px}
+ table.proc td{border:0;padding:3px 0}
+ table.proc td:first-child{width:auto;text-align:left}
+ table.proc td:first-child::before{content:"手順 "}
+ table.proc td[data-l]::before{content:attr(data-l)"：";font-size:12px;color:var(--sub);font-weight:700}
+}
+@media print{
+ body{background:#fff;font-size:10.5pt}
+ .bar{display:none}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none;page-break-after:always}
+ .cover{min-height:250mm}
+ h2,h3{break-after:avoid}
+ table.t tr,.box,.fs{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+ @page{size:A4;margin:16mm 15mm}
+}
+</style>
+</head>
+<body>
+<header class="bar"><a href="../index.html">ホーム</a><span class="sp">業務マニュアル（会社のマニュアル形式）</span><span class="trial">試作版</span></header>
+
+<!-- 表紙 -->
+<section class="sheet cover">
+ <div>
+  <p class="org">低与信 自動車販売</p>
+  <h1>業務マニュアル</h1>
+  <p class="subt">問い合わせから納車後の対応まで</p>
+  <p class="scope">お客様からの問い合わせを受けてから、審査・商談・成約・書類・納車・入金・クレーム対応までの仕事の進め方と、守るルールをまとめたものです。</p>
+ </div>
+ <table class="docinfo">
+  <tr><th>版</th><td>試作版（形式の確認用）</td></tr>
+  <tr><th>作成日</th><td>2026年12月25日</td></tr>
+  <tr><th>対象者</th><td>アポインター、クローザー、納車チーム、上長</td></tr>
+  <tr><th>取り扱い</th><td>社外秘。共有は社内のLINEグループだけ</td></tr>
+ </table>
+</section>
+
+<!-- 前付け -->
+<section class="sheet" id="front">
+ <p class="part-k">はじめに</p>
+ <h1 class="part-h">このマニュアルについて</h1>
+
+ <h2>1. 目的</h2>
+ <p class="lead">だれが担当しても、同じ手順・同じ品質で仕事を進められるようにするためのマニュアルです。新人の研修と、日々の仕事で迷ったときの確認に使います。</p>
+
+ <h2>2. 使い方</h2>
+ <ul>
+  <li>各章は「目的 → 対象者 → 用語 → 仕事の流れ → 手順 → 基準 → 守ること → 様式 → 関連資料」の順に書いています。</li>
+  <li>まず「仕事の流れ」の図で全体をつかみ、次に「手順」の表を上から順に進めます。</li>
+  <li>画面の操作は、手順の中にある「画面つき手順書」を開いて確認します。</li>
+  <li>ログインID・パスワードは、このマニュアルには載せていません。部署で管理している記入欄を見てください。</li>
+ </ul>
+
+ <h2>3. 基本のルール</h2>
+ <div class="box ok"><span class="bh">大切にする3つのこと</span>
+  <ul><li>次の工程を止めない</li><li>確認を後回しにしない</li><li>お客様を待たせない</li></ul></div>
+ <div class="box"><span class="bh">迷ったとき</span>自己判断せず、上長に相談する。</div>
+
+ <h2>4. 仕事の全体の流れと担当</h2>
+ <div class="overall">
+  <div style="--c:var(--ap)"><b>問い合わせ</b>アポインター</div>
+  <div style="--c:var(--ap)"><b>初期対応・情報取得</b>アポインター</div>
+  <div style="--c:var(--ap)" class="now"><b>審査〜可決</b>アポインター</div>
+  <div style="--c:var(--cl)"><b>商談</b>クローザー</div>
+  <div style="--c:var(--cl)"><b>仕入れ</b>クローザー</div>
+  <div style="--c:#b45309"><b>成約後の実務</b>納車チーム</div>
+  <div style="--c:#b45309"><b>契約・書類</b>納車チーム</div>
+  <div style="--c:#b45309"><b>納車</b>納車チーム</div>
+  <div style="--c:#7c3aed"><b>入金</b>上長</div>
+  <div style="--c:#b45309"><b>クレーム対応</b>全員</div>
+ </div>
+ <p class="legend">枠の色：<i style="background:var(--ap)"></i>アポインター<i style="background:var(--cl)"></i>クローザー<i style="background:#b45309"></i>納車チーム<i style="background:#7c3aed"></i>上長　／　太枠は、この試作版で作った章</p>
+
+ <h2>5. 全員で使う言葉</h2>
+ <dl class="terms">
+  <dt>通電</dt><dd>お客様からLINEの返信が来た、または電話がつながったとき</dd>
+  <dt>情報取得</dt><dd>運転免許証の番号を取得できたとき</dd>
+  <dt>審査</dt><dd>審査を流したとき（結果は問わない）</dd>
+  <dt>可決</dt><dd>審査に通ったとき。商談のアポが取れなければ「可決」のまま</dd>
+  <dt>商談</dt><dd>商談のアポが取れたとき</dd>
+ </dl>
+
+ <h2>6. 目次</h2>
+ <ol class="toc">
+  <li><span class="no">第1章</span><span class="tt">問い合わせ（送客）</span><span class="st">これから</span></li>
+  <li><span class="no">第2章</span><span class="tt">初期対応〜情報取得</span><span class="st">これから</span></li>
+  <li><span class="no">第3章</span><span class="tt"><a href="#ch3">審査〜可決</a></span><span class="st ok">試作で作成</span></li>
+  <li><span class="no">第4章</span><span class="tt">商談</span><span class="st">これから</span></li>
+  <li><span class="no">第5章</span><span class="tt">仕入れ</span><span class="st">これから</span></li>
+  <li><span class="no">第6章</span><span class="tt">成約後（車両の実務・判断）</span><span class="st">これから</span></li>
+  <li><span class="no">第7章</span><span class="tt">成約後の契約など</span><span class="st">これから</span></li>
+  <li><span class="no">第8章</span><span class="tt">会社としての処理（管理者向け）</span><span class="st">これから</span></li>
+  <li><span class="no">第9章</span><span class="tt">納車</span><span class="st">これから</span></li>
+  <li><span class="no">第10章</span><span class="tt">入金</span><span class="st">これから</span></li>
+  <li><span class="no">第11章</span><span class="tt">納車後のクレーム対応</span><span class="st">これから</span></li>
+ </ol>
+</section>
+
+<!-- 第3章 -->
+<section class="sheet" id="ch3">
+ <p class="part-k">第3章</p>
+ <h1 class="part-h">審査〜可決</h1>
+
+ <h2>1. 目的</h2>
+ <p class="lead">お客様の状況に合った信販会社に審査をかけ、可決をもらって、クローザーへ引き継げる状態にする。</p>
+ <p>可決が出ないと営業できません。希望額のまま出して否決で終わらせず、減額でもよいか確認して可決をもらってきます。</p>
+
+ <h2>2. 対象者</h2>
+ <table class="t">
+  <thead><tr><th>担当</th><th>この章でやること</th></tr></thead>
+  <tbody>
+   <tr><th><span class="who ap">アポインター</span></th><td>審査の準備、申込、結果の確認、kintoneへの記録、可決の報告</td></tr>
+   <tr><th><span class="who cl">クローザー</span></th><td>可決の報告を受け、条件を自分の目で確認してから商談に入る（第4章）</td></tr>
+  </tbody>
+ </table>
+
+ <h2>3. 用語</h2>
+ <dl class="terms">
+  <dt>仮車両</dt><dd>審査のときに使う車。実際に買う車は可決のあとお客様と決めるので、仮車両はルールどおりに選ぶ</dd>
+  <dt>業販価格</dt><dd>業者向けの販売価格。仮車両の金額のもとになる</dd>
+  <dt>条件付き可決</dt><dd>可決として扱う（例：総額300万円まで、緊急連絡先を配偶者にする）</dd>
+  <dt>保証人条件付き可決</dt><dd>否決として扱う。保証人を確保して再審査でOKが出た時点で可決。kintoneでは「保証人待ち」</dd>
+  <dt>与信枠</dt><dd>ICTで、お客様ごとに決まる車両代金の上限</dd>
+ </dl>
+
+ <h2>4. 仕事の流れ</h2>
+ <p>可決が出るまで、次の順に進めます。可決が出たら次の会社にはかけず、すぐクローザーに報告します。</p>
+ <div class="flow">
+  <div class="fs"><div class="d">1日目</div><div class="b"><b>プレミア</b><span>収入証明（給与明細など）がある方は、USSも同時にかける</span></div></div>
+  <div class="fa"><div class="y">どちらかが可決 → 報告して終了</div><div class="n">両方否決 → 次へ</div></div>
+  <div class="fs"><div class="d">2日目</div><div class="b"><b>リローン</b><span>翌日に結果を確認する</span></div></div>
+  <div class="fa"><div class="y">可決 → 報告して終了</div><div class="n">否決 → 次へ</div></div>
+  <div class="fs"><div class="d">3日目</div><div class="b"><b>ICT（ノレル）へ送客</b><span>CICに載らないので、信用回復にはならない</span></div></div>
+ </div>
+
+ <h2>5. 手順</h2>
+ <table class="t proc">
+  <thead><tr><th>手順</th><th>担当</th><th>やること</th><th>使うもの</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>書類と重複を確認する</b>
+    <ul><li>免許証：有効期限、読めない所がないか。外国籍の方は在留カードの表裏も</li>
+    <li>収入証明（USS・リローン）：給与明細は会社名・本人の名前・支給年月日（前月分）。確定申告書は受付日時の記載か受信通知</li>
+    <li>名前は免許証と同じ漢字にする（髙・高、﨑・崎など）</li></ul></td><td data-l="使うもの">免許証、収入証明、審査関連のスプレッドシート、リローンの重複チェックシステム</td></tr>
+   <tr><td>2</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>信販会社を選ぶ</b>
+    <ul><li>審査不安を「いつ・誰が・何を・なぜ・どのように・結果どうなったか」で聞き、少なくとも「いつ・なぜ・どのように・結果」で選ぶ</li>
+    <li>選び方は「6. 基準」の表を見る</li></ul></td><td data-l="使うもの">ヒアリングのメモ</td></tr>
+   <tr><td>3</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>仮車両を選ぶ</b>
+    <ul><li>車種はお客様の希望車種、年式は7年前〜3年前、走行距離は3万〜7万km</li>
+    <li>検索結果の業販価格の「中央値」（一番安い車と一番高い車のちょうど真ん中）の車を選ぶ</li>
+    <li>10台以下しか出なければアイオークで探し直す</li>
+    <li>選んだ車の車種・年式・走行距離・業販価格を控える</li></ul></td><td data-l="使うもの">ネクステージストック、アイオーク</td></tr>
+   <tr><td>4</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>プレミアに申し込む</b>（収入証明がある方はUSSも同時に）
+    <ul><li>金額は「6. 基準」の金額設定のとおりに入れる</li></ul>
+    <span class="ref">画面つき手順書：<a href="../m/premier.html">プレミア</a>／<a href="../m/uss.html">USS</a></span></td><td data-l="使うもの">プレミア（P-Gate）、USS</td></tr>
+   <tr><td>5</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>翌日に結果を確認する</b>
+    <ul><li>どちらかが可決なら手順8へ。両方否決なら手順6へ</li></ul></td><td data-l="使うもの">各社の管理画面</td></tr>
+   <tr><td>6</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>リローンに申し込む</b>
+    <ul><li>リース期間は6年（72回）。仮車両はリローンの車両条件に合う車に替える</li>
+    <li>翌日に結果を確認し、否決なら手順7へ</li></ul>
+    <span class="ref">画面つき手順書：<a href="../m/reloan.html">リローン</a></span></td><td data-l="使うもの">リローン見積フォーマット、メール</td></tr>
+   <tr><td>7</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>ICT（ノレル）へ送客する</b>
+    <ul><li>お客様に案内文を送り、「リース希望」の返信が来てから申し込む</li>
+    <li>ステータスが「見積作成可能」になれば可決</li></ul>
+    <span class="ref">画面つき手順書：<a href="../m/ict.html">ICT（ノレル）</a></span></td><td data-l="使うもの">かんたん審査フォーム、ノレルの管理システム</td></tr>
+   <tr><td>8</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>kintoneに審査履歴を入れる</b>
+    <ul><li>審査担当、車種、年式、走行距離、審査金額、審査日、信販会社、結果、可決日、可決金額</li>
+    <li>結果の選び方：プレミアは「単独可決」か「シフト可決」、USSは「120以上可決」か「120未満可決」、その他は「可決」。保証人が条件なら「保証人待ち」</li></ul></td><td data-l="使うもの">kintone</td></tr>
+   <tr><td>9</td><td data-l="担当"><span class="who ap">アポインター</span></td><td data-l="やること"><b>可決を報告し、クローザーへ引き継ぐ</b>
+    <ul><li>「8. 様式」の可決報告テンプレートで報告する。kintoneの対応履歴にも同じ内容を残す</li>
+    <li>可決した会社、総額の上限、緊急連絡先などの条件、申込時の希望月額（リローン）を引継ぎシートで渡す</li></ul></td><td data-l="使うもの">可決報告テンプレート、引継ぎシート</td></tr>
+   <tr><td>10</td><td data-l="担当"><span class="who cl">クローザー</span></td><td data-l="やること"><b>条件を自分の目で確認する</b>
+    <ul><li>電話の前に条件を再確認する（例：車両価格そのままの金額で可決が出ていて粗利が取れない）</li>
+    <li>お客様とのLINE・電話のメモを最初から全部見直す</li>
+    <li>可決から30分以内にお客様へ電話する（第4章）</li></ul></td><td data-l="使うもの">引継ぎシート、kintone</td></tr>
+  </tbody>
+ </table>
+
+ <h2>6. 基準</h2>
+ <h3>信販会社の選び方</h3>
+ <table class="t">
+  <thead><tr><th>信販会社</th><th>向いているお客様</th></tr></thead>
+  <tbody>
+   <tr><th>プレミア</th><td>過去に滞納があるが今は追いついている・完済している、任意整理から3年以上、個人再生・自己破産から5年以上、20歳未満で他社が通らなかった</td></tr>
+   <tr><th>USS</th><td>直近の信用情報は問題ないが過去に事故がある、任意整理から日が浅くても今は遅れがない</td></tr>
+   <tr><th>リローン</th><td>自己破産で免責が降りている、直近で傷がついたが復帰しようとしている（保証人条件が多い）。今まさに延滞中でなければほぼ審査できる</td></tr>
+   <tr><th>ICT</th><td>通常の信販で難しい方。独自の「AI与信スコア」で審査する（基本は中古車）</td></tr>
+  </tbody>
+ </table>
+ <p>今まさに支払いが遅れている方は、どの会社も厳しくなります。</p>
+
+ <h3>信販会社ごとの条件</h3>
+ <table class="t">
+  <thead><tr><th>信販会社</th><th>お客様の条件</th><th>車の条件</th><th>結果が出る時期</th></tr></thead>
+  <tbody>
+   <tr><th>プレミア</th><td>18歳以上・完済時75歳未満。障害年金のみは不可</td><td>国産車・外車とも可（外車は審査が厳しい）</td><td>結果は20時まで。「審査中」なら翌日12時以降</td></tr>
+   <tr><th>USS</th><td>20歳以上・完済時65歳未満（18〜19歳は保証人が必要）。年金のみは不可</td><td>国産車のみ。最大84回（年式で制限）。MCCSの適合車種か確認</td><td>15時までの申込は当日、15時以降は翌日</td></tr>
+   <tr><th>リローン</th><td>18歳以上65歳未満。年金のみは不可。外国籍は永住権が必要。自動車関係の仕事はNG</td><td>国産車のみ。初度登録から15年未満、15万km以下。レクサスと2ドアスポーツは不可</td><td>当日（時間は不規則）。日祝は休み</td></tr>
+   <tr><th>ICT</th><td>20歳未満・68歳以上は不可。債務整理の予定・手続き中の方は不可など</td><td>国産車のみ（レクサス除く）。10年落ち以内、10万km以下、2000ccまで、AT限定</td><td>ICTの電話ヒアリング（11〜19時）のあと</td></tr>
+  </tbody>
+ </table>
+
+ <h3>審査のときの金額設定</h3>
+ <table class="t">
+  <thead><tr><th>信販会社</th><th>入れる金額</th></tr></thead>
+  <tbody>
+   <tr><th>プレミア</th><td>車両本体価格（税抜）＝業販価格×1.1＋115万円−26万円、付属品8万円、諸費用18万円、実質年率13.9%、72回</td></tr>
+   <tr><th>USS</th><td>MCCSなしは金利7.5%、MCCSありは13.9%。付属品10万円、諸費用（軽15万円・普通車10万円）、車検・整備費用（軽10万円・普通車15万円）</td></tr>
+   <tr><th>リローン</th><td>リース期間6年。総支払額の10〜13%を残価に設定し、自動車税（6年分）を組み込む。販売価格がお客様の年収を超えないようにする</td></tr>
+   <tr><th>ICT</th><td>お客様ごとの与信枠（車両代金）が上限。中古車は6年（72か月）のリース</td></tr>
+  </tbody>
+ </table>
+
+ <h2>7. 守ること</h2>
+ <div class="box warn"><span class="bh">アポインターがやってはいけない案内</span>
+  <ul>
+   <li>本審査前・条件確定前に「審査通りました」「それなら行けます」と言う</li>
+   <li>保証人の可否だけを見て「通りました、営業に回します」と伝える</li>
+   <li>申込時の総額が条件付きで変わっているのに、そのまま案内する</li>
+   <li>ICTで可決した方に「信用回復」の話をする</li>
+  </ul></div>
+ <div class="box"><span class="bh">注意</span>
+  <ul>
+   <li>可決・否決の最終判断やお客様への確約はしない。条件の確定と提示はクローザーが行う</li>
+   <li>保証人条件付き可決は、可決の数に入れない（可決数の割に成約率が低い、というずれが出るため）</li>
+   <li>1人のミスがすべてのアカウントや売上を台無しにする。審査では細かいミスがないように注意する</li>
+   <li>無料のAIにお客様の情報を貼らない</li>
+  </ul></div>
+
+ <h2>8. 様式</h2>
+ <h3>可決報告テンプレート</h3>
+<pre class="tmpl">【審査可決のご報告】
+お客様名：〇〇 〇〇 様（管理番号：〇〇）
+可決ローン：〇〇（プレミア／USS／リローン／ICT）
+審査日：〇月〇日
+補足（枠・条件など）：〇〇
+→ 次の商談対応をお願いします。</pre>
+ <p>どのローンで、いつ可決したかが一番大事です。</p>
+
+ <h2>9. 関連資料</h2>
+ <table class="t">
+  <thead><tr><th>資料</th><th>内容</th></tr></thead>
+  <tbody>
+   <tr><th><a href="../m/premier.html">画面つき手順書</a></th><td>プレミア・USS・リローン・ICTの申込画面の操作</td></tr>
+   <tr><th><a href="../shinpan.html">別紙</a></th><td>信販会社ごとの契約の違い</td></tr>
+   <tr><th><a href="../manual.html#c3">全文マニュアル 3章</a></th><td>この章のもとになった、すべての項目</td></tr>
+  </tbody>
+ </table>
+
+ <p class="foot">この章は、全文マニュアルの3章（審査〜可決）の内容を、会社のマニュアルの形に並べ直したものです。書いてある内容は全文と同じで、細かい項目は全文に残しています。</p>
+</section>
+</body>
+</html>
