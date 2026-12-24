@@ -4,7 +4,9 @@
 通常表示（新人・現場向け）と管理者表示（会議・編集向け）を切り替えられるようにする。
 使い方: python3 brush.py <repo>
 """
-import re, sys, json
+import re, sys, json, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from diagrams import DIAG
 from bs4 import BeautifulSoup, NavigableString
 
 REPO = sys.argv[1]
@@ -45,6 +47,12 @@ def mark(el):
 
 for p in soup.select('p.status'):
     mark(p)
+# owner内の要確認などの括弧書きは管理者表示へ
+for p in soup.select('p.owner'):
+    s = str(p)
+    s2 = re.sub(r'\s*(\[要確認[^\]]*\])', r' <span class="adm">\1</span>', s)
+    if s2 != s:
+        p.replace_with(BeautifulSoup(s2, 'html.parser'))
 for sec in soup.select('section.sec'):
     title = sec.h3.get_text(' ', strip=True)
     if ADMIN_SEC.search(title) or 'pend' in sec.get('class', []):
@@ -85,6 +93,12 @@ r8 = soup.select_one('.rail a[href="#c8"] .ct')
 if r8:
     r8.append(BeautifulSoup('<em class="rtag">管理者</em>', 'html.parser'))
 
+# ---- 章ごとの図解 ----
+for cid, snippet in DIAG.items():
+    hd = soup.select_one(f'#{cid} > header.chead')
+    if hd:
+        hd.insert_after(BeautifulSoup(snippet, 'html.parser'))
+
 # ---- はじめの説明を作り直す ----
 intro = soup.select_one('section.intro')
 roles_html = ''.join(
@@ -105,10 +119,10 @@ intro_new = BeautifulSoup(f'''<section class="intro">
 intro.replace_with(intro_new)
 
 # ---- 追加のCSS・JS ----
-css = open('' + __import__('os').path.dirname(__file__) + '/manual_add.css', encoding='utf-8').read()
+css = open(os.path.dirname(os.path.abspath(__file__)) + '/manual_add.css', encoding='utf-8').read()
 st = soup.new_tag('style'); st['id'] = 'brush'; st.string = css
 soup.head.append(st)
-js = open('' + __import__('os').path.dirname(__file__) + '/manual_add.js', encoding='utf-8').read()
+js = open(os.path.dirname(os.path.abspath(__file__)) + '/manual_add.js', encoding='utf-8').read()
 sc = soup.new_tag('script'); sc.string = js
 soup.body.append(sc)
 soup.body['class'] = soup.body.get('class', []) + ['run']

@@ -72,6 +72,21 @@ h2 small{font:500 14px "Noto Sans JP",sans-serif;color:var(--muted);margin-left:
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr);margin-top:-18px}.roles,.chs{grid-template-columns:minmax(0,1fr)}form.s button{padding:0 14px}}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;counter-reset:f}
+.flow li{position:relative}
+.flow li::after{content:"";position:absolute;right:-15px;top:50%;width:12px;height:12px;border-top:3px solid var(--muted);border-right:3px solid var(--muted);transform:translateY(-50%) rotate(45deg);opacity:.5}
+.flow li:nth-child(5n)::after,.flow li:last-child::after{display:none}
+.flow a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.flow .st{font:900 13px "Zen Kaku Gothic New",sans-serif;color:var(--c)}
+.flow b{font:900 18px/1.3 "Zen Kaku Gothic New",sans-serif;margin:2px 0 4px}
+.flow .ds{font-size:13px;color:var(--muted);flex:1}
+.flow .who{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 10px}
+.flow .ap,.flegend .ap{--c:#1d5ea8}.flow .cl,.flegend .cl{--c:#0f7a5a}.flow .dl,.flegend .dl{--c:#b45309}.flow .mg2,.flegend .mg2{--c:#7c3aed}
+.flegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.flegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr);gap:24px}.flow li:not(:last-child)::after{display:block;right:auto;left:24px;top:auto;bottom:-20px;transform:rotate(135deg)}}
 </style>
 </head>
 <body>
@@ -95,6 +110,23 @@ h2 small{font:500 14px "Noto Sans JP",sans-serif;color:var(--muted);margin-left:
   </div>
  </section>
 
+
+ <section aria-labelledby="flowh">
+  <h2 id="flowh">仕事の全体の流れ<small>誰が、どの順番で</small></h2>
+  <ol class="flow">
+   <li class="ap"><a href="manual.html#c1"><span class="st">1</span><b>問い合わせ</b><span class="ds">5つの媒体からお客様が来る</span><span class="who">アポインター</span></a></li>
+   <li class="ap"><a href="manual.html#c2"><span class="st">2</span><b>初期対応</b><span class="ds">最短で、審査に必要な情報（免許証番号など）をそろえる</span><span class="who">アポインター</span></a></li>
+   <li class="ap"><a href="manual.html#c3"><span class="st">3</span><b>審査・可決</b><span class="ds">プレミア・USS → リローン → ICT</span><span class="who">アポインター</span></a></li>
+   <li class="cl"><a href="manual.html#c4"><span class="st">4</span><b>商談</b><span class="ds">可決から30分以内に連絡。初回で2割決まる</span><span class="who">クローザー</span></a></li>
+   <li class="cl"><a href="manual.html#c5"><span class="st">5</span><b>車選び・仕入れ</b><span class="ds">オークネットが基準。到着日にクレーム申請</span><span class="who">クローザー</span></a></li>
+   <li class="cl"><a href="manual.html#c6-1"><span class="st">6</span><b>成約・引継ぎ</b><span class="ds">翌日までに引継ぎ書を納車チームへ</span><span class="who">クローザー → 納車チーム</span></a></li>
+   <li class="dl"><a href="manual.html#c7"><span class="st">7</span><b>契約・書類</b><span class="ds">書類の回収、車庫証明、契約の進み具合</span><span class="who">納車チーム</span></a></li>
+   <li class="dl"><a href="manual.html#c9"><span class="st">8</span><b>整備・登録・納車</b><span class="ds">整備工場で整備、行政書士で登録、陸送</span><span class="who">納車チーム・整備工場</span></a></li>
+   <li class="dl"><a href="manual.html#c10"><span class="st">9</span><b>入金</b><span class="ds">車検証ができたらその日に立替を依頼</span><span class="who">納車チーム</span></a></li>
+   <li class="mg2"><a href="manual.html#c11"><span class="st">10</span><b>納車後のフォロー</b><span class="ds">クレームは約束せず、すぐ上長へ</span><span class="who">上長</span></a></li>
+  </ol>
+  <p class="flegend"><span class="ap">アポインター</span><span class="cl">クローザー</span><span class="dl">納車チーム</span><span class="mg2">上長</span></p>
+ </section>
  <section>
   <h2>役割から探す<small>まず読む章</small></h2>
   <div class="roles">
