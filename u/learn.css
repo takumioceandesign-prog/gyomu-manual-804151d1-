@@ -146,3 +146,8 @@ q.talk::before{content:"トーク例";display:block;font-size:12px;font-weight:7
 a.ext{overflow-wrap:anywhere}
 .gatemsg{font-size:14px;font-weight:500;color:var(--p2f);background:var(--p2b);border-radius:8px;padding:8px 12px;margin:0 0 10px}
 .cks button:disabled{opacity:.45;cursor:not-allowed}
+
+/* 運用版：紺の見出し帯 */
+.bar{background:#0f2747;border-bottom:0}
+.bar a{color:#fff}
+.bar span{color:#b9c7dc}
