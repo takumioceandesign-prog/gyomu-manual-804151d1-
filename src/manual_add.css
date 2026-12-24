@@ -97,3 +97,9 @@ body.run .it>.tx:has(> .box:first-child){padding-left:0}
 .mlink b{display:inline-block;margin-right:10px;color:#1d5ea8;font-size:12px;letter-spacing:.05em}
 .mlink a{color:#0f2a4a;font-weight:700}
 @media print{.mlink{display:none}}
+
+/* 番号（通常表示では隠す） */
+body.run .sec>h3>.num,body.run .chead .cn{display:none}
+body.run .xref .rn{display:none}
+body.admin .xref .rt{display:none}
+.xref{color:var(--accent,#1d5ea8);text-decoration:underline;text-underline-offset:2px}

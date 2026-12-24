@@ -159,3 +159,11 @@ a.ext{overflow-wrap:anywhere}
 .mbanner a{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #1d5ea8;color:#1d5ea8;font-weight:700;font-size:14px;text-decoration:none}
 .mbanner a:hover{background:#1d5ea8;color:#fff}
 @media print{.mbanner{display:none}}
+
+/* 番号を隠す */
+.step .n{display:none}
+.step{grid-template-columns:minmax(0,1fr)}
+
+.sec h2 .sn{display:none}
+.xref .rn{display:none}
+.xref{color:var(--accent);text-decoration:underline;text-underline-offset:2px}

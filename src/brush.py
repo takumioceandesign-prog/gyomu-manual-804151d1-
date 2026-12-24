@@ -7,6 +7,7 @@
 import re, sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from diagrams import DIAG
+from xref import titles_from, convert
 from bs4 import BeautifulSoup, NavigableString
 
 REPO = sys.argv[1]
@@ -98,6 +99,25 @@ for cid, snippet in DIAG.items():
     hd = soup.select_one(f'#{cid} > header.chead')
     if hd:
         hd.insert_after(BeautifulSoup(snippet, 'html.parser'))
+
+# 番号の参照を節の名前に（通常表示）
+TITLES = titles_from(soup)
+print('xref', sum(convert(x, TITLES) for x in soup.select('.it > .tx')))
+# 図解の見出しの（3-1）などは管理者表示だけ
+for fc in soup.select('figure.dg > figcaption'):
+    s_ = str(fc)
+    s2 = re.sub(r'（[0-9０-９\-〜・、章 ]*\d-\d[0-9\-〜・、章 ]*）', lambda m: f'<span class="adm">{m.group(0)}</span>', s_)
+    if s2 != s_: fc.replace_with(BeautifulSoup(s2, 'html.parser'))
+# 章の頭の節リスト（チップ）の番号を包む
+for a in soup.select('.chead a'):
+    s_ = a.get_text()
+    m = re.match(r'^(\d+-\d+)\s*(.*)$', s_)
+    if m:
+        a.clear(); a.append(BeautifulSoup(f'<span class="cn">{m.group(1)} </span>{m.group(2)}', 'html.parser'))
+
+# 責任者の行は管理者表示だけ
+for p_ in soup.select('p.owner'):
+    p_['class'] = p_.get('class', []) + ['adm']
 
 # ---- 節の頭に画面つき手順書へのリンク ----
 MLINK = {'s2-2': [('kintone', 'kintone・Lステップの初期対応')], 's2-3': [('kintone', 'kintone・Lステップの初期対応')],
