@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>プレミアの仮審査｜手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 画面の横に置いて、上から順に操作していく作業手順書。
+IDEA: 家電やソフトの取扱説明書。左に手順、右にその画面。画面の①②と説明の①②が対応する。
+PICTURE: 各STEPの画面写真。押す所・入れる所は元の赤枠のまま。
+COLOUR and TYPE: 紺 #0f2747・青 #1d5ea8・白。注意は赤、ポイントは青。Zen Kaku Gothic New + Noto Sans JP。
+LAYOUT: 表紙帯 → 概要（目的・時間・用意するもの）→ 手順の目次 → STEP 1〜12（左に説明、右に画面）→ 次にやること。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0f131a);--surface:light-dark(#fff,#161c26);--ink:light-dark(#172030,#e5eaf1);--muted:light-dark(#5b6678,#9ba7b9);--line:light-dark(#dce2ea,#283244);--accent:light-dark(#1d5ea8,#82b2ef);--aw:light-dark(#e8eff9,#1a2840);--navy:light-dark(#0f2747,#0b1830);--red:light-dark(#b42318,#f2a3a3);--redb:light-dark(#fdecea,#3d1a1a);--yel:#ffd34d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;gap:14px;align-items:center;padding:0 max(4vw,14px);min-height:50px;font-size:14px}
+.bar a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}.bar span{flex:1;color:#b9c7dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cover{background:var(--navy);color:#fff;padding:20px max(4vw,14px) 36px}
+.in{max-width:1140px;margin:0 auto}
+.cover .k{margin:0;color:#9fc0ec;font-weight:700;font-size:14px}
+h1{margin:4px 0 8px;font:900 clamp(28px,5vw,44px)/1.15 "Zen Kaku Gothic New",sans-serif}
+.cover p.l{margin:0;color:#c9d5e6;max-width:60ch}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-18px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 2px 10px rgba(15,39,71,.07)}
+.sum b{display:block;font-size:13px;color:var(--muted)}.sum span{font-weight:700}
+main{padding:0 max(4vw,14px) 60px}
+.toc{margin:22px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.toc h2{margin:0 0 8px;font:700 16px "Zen Kaku Gothic New",sans-serif}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.toc a{display:flex;gap:8px;text-decoration:none;color:var(--ink);font-size:14px;padding:4px 0}
+.toc a span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--aw);color:var(--accent);font-weight:700;font-size:12px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:18px;scroll-margin-top:64px}
+.sn{margin:0;font-weight:900;color:var(--accent);font-size:14px;letter-spacing:.04em}
+.step h2{margin:2px 0 12px;font:900 22px/1.35 "Zen Kaku Gothic New",sans-serif;text-wrap:pretty}
+ul.do{margin:0 0 10px;padding:0;list-style:none;counter-reset:d}
+ul.do li{counter-increment:d;position:relative;padding:6px 0 6px 34px;border-top:1px solid var(--line)}
+ul.do li:first-child{border-top:0}
+ul.do li::before{content:counter(d);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+dl.fields{margin:0 0 10px;display:grid;gap:8px}
+dl.fields div{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:10px;padding:8px 12px}
+dt{font-weight:700;display:flex;gap:6px;align-items:baseline}dd{margin:0}
+.mk{color:var(--red);font-weight:900}
+.after{margin:6px 0 10px;font-weight:700}
+.note{margin:8px 0 0;padding:10px 14px;border-radius:10px;font-size:15px}
+.note b{display:block;font-size:13px}
+.note.warn{background:var(--redb);color:var(--red)}
+.note.info{background:var(--aw)}.note.info b{color:var(--accent)}
+table.res{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}
+.res th,.res td{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.res thead th{border-top:0;font-size:13px;color:var(--muted)}.res tbody th{white-space:nowrap}
+.pic{display:grid;gap:12px}
+figure{margin:0}
+figure a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.next{margin-top:22px;background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px}
+.next h2{margin:0 0 6px;font:900 20px "Zen Kaku Gothic New",sans-serif}.next ul{margin:0;padding-left:1.2em}.next a{color:#fff}
+.src{font-size:13px;color:var(--muted);margin-top:16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.toc ol{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){dl.fields div{grid-template-columns:minmax(0,1fr)}.step{padding:16px}}
+@media print{.bar,.toc{display:none}.cover{background:none;color:#000}.cover p.l,.cover .k{color:#000}.step{break-inside:avoid;border:1px solid #999}.next{background:none;color:#000;border:1px solid #000}.next a{color:#000}}
+</style></head>
+<body>
+<header class="bar"><a href="../index.html">ホーム</a><span>3章 審査〜可決 ／ 手順書</span><a href="../manual.html#s3-4">全文で見る</a></header>
+<div class="cover"><div class="in">
+ <p class="k">3章 審査〜可決 ／ 手順書</p>
+ <h1>プレミアの仮審査を申し込む</h1>
+ <p class="l">最初にかける信販会社です。画面の順番どおりに12のSTEPで進みます。右の画面の赤枠と①②の番号が、左の説明の番号と対応しています。</p>
+</div></div>
+<main><div class="in">
+ <div class="sum">
+  <div><b>使う場面</b><span>情報取得のあと、最初の仮審査</span></div>
+  <div><b>かかる時間</b><span>目安10分</span></div>
+  <div><b>用意するもの</b><span>お客様の免許証の情報、車の情報（業販価格）</span></div>
+ </div>
+ <nav class="toc" aria-label="手順の目次"><h2>手順</h2><ol><li><a href="#step1"><span>1</span>「新規クレジット申込」を開く</a></li><li><a href="#step2"><span>2</span>基本情報を入れる</a></li><li><a href="#step3"><span>3</span>試算条件を入れて「試算」を押す</a></li><li><a href="#step4"><span>4</span>車の情報を入れる</a></li><li><a href="#step5"><span>5</span>画像の添付は「なし」で進む</a></li><li><a href="#step6"><span>6</span>申込方法を選ぶ</a></li><li><a href="#step7"><span>7</span>申込内容を確かめて同意する</a></li><li><a href="#step8"><span>8</span>お客様の情報を入れる（名前・生年月日・住所）</a></li><li><a href="#step9"><span>9</span>居住年数とお仕事を入れる</a></li><li><a href="#step10"><span>10</span>勤務先を入れる</a></li><li><a href="#step11"><span>11</span>「審査申込」を選ぶ</a></li><li><a href="#step12"><span>12</span>申込書を送って自動審査を待つ</a></li></ol></nav>
+ <section class="step" id="step1"><div class="txt"><p class="sn">STEP 1</p><h2>「新規クレジット申込」を開く</h2><ul class="do"><li>ログイン後のショートカットメニューで「クレジット」を押す</li><li>「WEB手続き」の中の「新規クレジット申込」を押す</li></ul><p class="note info"><b>ポイント</b>ログインID・パスワードはマニュアルには載せていません。部署で管理している記入欄を見てください</p></div><div class="pic"><figure><a href="../img/pm/01.jpg" target="_blank" rel="noopener"><img src="../img/pm/01.jpg" alt="ショートカットメニューの「クレジット」を押す" loading="lazy"></a><figcaption>ショートカットメニューの「クレジット」を押す</figcaption></figure><figure><a href="../img/pm/02.jpg" target="_blank" rel="noopener"><img src="../img/pm/02.jpg" alt="WEB手続きの「新規クレジット申込」を押す" loading="lazy"></a><figcaption>WEB手続きの「新規クレジット申込」を押す</figcaption></figure></div></section><section class="step" id="step2"><div class="txt"><p class="sn">STEP 2</p><h2>基本情報を入れる</h2><dl class="fields"><div><dt><span class="mk">①</span>お客様名</dt><dd>例：山田　太郎。姓と名の間に全角スペースを入れる</dd></div><div><dt><span class="mk">②</span>販売担当者名</dt><dd>自分の名前。姓と名の間に全角スペース</dd></div><div><dt><span class="mk">③</span>申込区分</dt><dd>「個人申込」を選ぶ</dd></div><div><dt><span class="mk">④</span>販売形態</dt><dd>「店舗」を選ぶ</dd></div><div><dt><span class="mk">⑤</span>分割払方法</dt><dd>「通常分割払」を選ぶ</dd></div></dl></div><div class="pic"><figure><a href="../img/pm/03.jpg" target="_blank" rel="noopener"><img src="../img/pm/03.jpg" alt="基本情報の画面。①〜⑤の5か所を入れる" loading="lazy"></a><figcaption>基本情報の画面。①〜⑤の5か所を入れる</figcaption></figure></div></section><section class="step" id="step3"><div class="txt"><p class="sn">STEP 3</p><h2>試算条件を入れて「試算」を押す</h2><dl class="fields"><div><dt><span class="mk">①</span>提携先</dt><dd>「通常オート」を選ぶ</dd></div><div><dt><span class="mk">②</span>ローン種別</dt><dd>「中古車」を選ぶ</dd></div><div><dt><span class="mk">③</span>車両本体価格（税抜）</dt><dd>業販価格×1.1＋115万円−26万円</dd></div><div><dt><span class="mk">④</span>諸費用</dt><dd>18万円（付属品の欄には8万円）</dd></div><div><dt><span class="mk">⑤</span>実質年率</dt><dd>13.9%</dd></div><div><dt><span class="mk">⑥</span>お支払回数</dt><dd>72回</dd></div></dl><p class="after">入れ終わったら「試算」を押し、試算の内容を確かめてから「次へ」を押す</p><p class="note warn"><b>注意</b>提携先・ローン種別は、1つ選ぶたびに画面が更新される。1つずつ選ぶ</p></div><div class="pic"><figure><a href="../img/pm/04.jpg" target="_blank" rel="noopener"><img src="../img/pm/04.jpg" alt="試算条件の画面。画像の金額（9.9%・84回・諸費用30万円）は以前の例で、今は下の値を入れる" loading="lazy"></a><figcaption>試算条件の画面。画像の金額（9.9%・84回・諸費用30万円）は以前の例で、今は下の値を入れる</figcaption></figure></div></section><section class="step" id="step4"><div class="txt"><p class="sn">STEP 4</p><h2>車の情報を入れる</h2><ul class="do"><li>※の付いた項目だけ入れる（メーカー・車種名・年式・色・排気量・走行距離）</li><li>走行距離は繰り上げる（例：2.3万km → 3万km）</li><li>主な使用目的は「通勤・通学」</li><li>登録は「自家用」（事業用は扱えない）</li><li>「次へ」→ 受付内容を確かめて「次へ」</li></ul></div><div class="pic"><figure><a href="../img/pm/05.jpg" target="_blank" rel="noopener"><img src="../img/pm/05.jpg" alt="車両情報の画面。※の付いた項目だけ入れる" loading="lazy"></a><figcaption>車両情報の画面。※の付いた項目だけ入れる</figcaption></figure></div></section><section class="step" id="step5"><div class="txt"><p class="sn">STEP 5</p><h2>画像の添付は「なし」で進む</h2><ul class="do"><li>仮審査では画像の添付はなしでよい</li><li>下の「携帯・スマホから添付、または添付なしの場合」を押す</li></ul><p class="note info"><b>ポイント</b>外国籍の方は、免許証と在留カードの表裏を添付する</p></div><div class="pic"><figure><a href="../img/pm/06.jpg" target="_blank" rel="noopener"><img src="../img/pm/06.jpg" alt="画像データアップロードの画面。仮審査では画像なしで進める" loading="lazy"></a><figcaption>画像データアップロードの画面。仮審査では画像なしで進める</figcaption></figure></div></section><section class="step" id="step6"><div class="txt"><p class="sn">STEP 6</p><h2>申込方法を選ぶ</h2><ul class="do"><li>「店頭にてお申込を継続される場合」を選ぶ</li><li>「次へ」を押すと上に確認が出るので「OK」を押す</li></ul></div><div class="pic"><figure><a href="../img/pm/07.jpg" target="_blank" rel="noopener"><img src="../img/pm/07.jpg" alt="申込方法の確認の画面" loading="lazy"></a><figcaption>申込方法の確認の画面</figcaption></figure><figure><a href="../img/pm/08.jpg" target="_blank" rel="noopener"><img src="../img/pm/08.jpg" alt="「次へ」を押すと出る確認。「OK」を押す" loading="lazy"></a><figcaption>「次へ」を押すと出る確認。「OK」を押す</figcaption></figure></div></section><section class="step" id="step7"><div class="txt"><p class="sn">STEP 7</p><h2>申込内容を確かめて同意する</h2><ul class="do"><li>基本情報・車両情報・クレジット契約情報に間違いがないか確かめる</li><li>下までスクロールして、2つの同意にチェックする（個人情報の取扱い／クレジット契約約款）</li><li>「上記内容を同意のうえ、販売店さまに代理入力を依頼」にチェックする</li><li>「オートクレジット＆カード同時申込」は「不要」を選ぶ</li><li>「同意して進む」を押す</li></ul><p class="note warn"><b>注意</b>同時申込を「申し込む」にすると、お客様にメールが届いてしまう。必ず「不要」</p></div><div class="pic"><figure><a href="../img/pm/09.jpg" target="_blank" rel="noopener"><img src="../img/pm/09.jpg" alt="申込内容の確認と同意の画面" loading="lazy"></a><figcaption>申込内容の確認と同意の画面</figcaption></figure></div></section><section class="step" id="step8"><div class="txt"><p class="sn">STEP 8</p><h2>お客様の情報を入れる（名前・生年月日・住所）</h2><dl class="fields"><div><dt><span class="mk">①</span>名前</dt><dd>免許証の漢字と同じにする（髙・高、﨑・崎など）。カナは14文字、漢字は7文字まで</dd></div><div><dt><span class="mk">②</span>生年月日</dt><dd>免許証と同じか確かめる</dd></div><div><dt><span class="mk">③</span>現住所</dt><dd>「住所検索」を押して郵便番号で探す。出てこなければ郵便番号をネットで確かめ、県名と住所の途中まで入れて検索</dd></div></dl><p class="note info"><b>ポイント</b>外国籍の方は、姓名に関係なく入るところまで左詰めで入れる（入りきらなくてよい）。漢字の欄には英語の表記を入れる</p><p class="note info"><b>ポイント</b>名前・生年月日・住所・免許証番号は、免許証かマイナンバーカードに合わせればよい</p></div><div class="pic"><figure><a href="../img/pm/10.jpg" target="_blank" rel="noopener"><img src="../img/pm/10.jpg" alt="お客様情報の画面。※の付いた項目はすべて必須" loading="lazy"></a><figcaption>お客様情報の画面。※の付いた項目はすべて必須</figcaption></figure></div></section><section class="step" id="step9"><div class="txt"><p class="sn">STEP 9</p><h2>居住年数とお仕事を入れる</h2><dl class="fields"><div><dt><span class="mk">④</span>居住年数</dt><dd>1年単位なので、月は繰り上げる（例：0年3か月 → 1年）</dd></div><div><dt><span class="mk">⑤</span>お仕事</dt><dd>プルダウンから雇用形態を選ぶ</dd></div></dl><p class="note info"><b>ポイント</b>自営業で屋号が株式会社・有限会社・合同会社などの方は「正社員」を選び、次の画面で役職を「役員」や「代表」にする</p><p class="note info"><b>ポイント</b>年金をもらいながら働いている方は、次の画面で勤務先を入れる。年金だけの方はそのまま進む</p></div><div class="pic"><figure><a href="../img/pm/11.jpg" target="_blank" rel="noopener"><img src="../img/pm/11.jpg" alt="お客様情報の続き" loading="lazy"></a><figcaption>お客様情報の続き</figcaption></figure></div></section><section class="step" id="step10"><div class="txt"><p class="sn">STEP 10</p><h2>勤務先を入れる</h2><dl class="fields"><div><dt><span class="mk">⑥</span>勤め先名</dt><dd>フリガナは長いと入らないので、入るところまで</dd></div><div><dt><span class="mk">⑦</span>勤め先電話番号</dt><dd>携帯電話の番号のときは、ハイフンなしで入れる</dd></div><div><dt><span class="mk">⑧</span>役職</dt><dd>役員などがあれば入れる。なければ空欄</dd></div></dl><p class="after">お客様の情報に間違いがないか確かめて「お申込みへ」を押す</p></div><div class="pic"><figure><a href="../img/pm/12.jpg" target="_blank" rel="noopener"><img src="../img/pm/12.jpg" alt="お勤め先情報の画面" loading="lazy"></a><figcaption>お勤め先情報の画面</figcaption></figure></div></section><section class="step" id="step11"><div class="txt"><p class="sn">STEP 11</p><h2>「審査申込」を選ぶ</h2><ul class="do"><li>「審査申込」を選んで「次へ」</li></ul><p class="note warn"><b>注意</b>「本申込」を選ばない。仮審査は必ず「審査申込」</p></div><div class="pic"><figure><a href="../img/pm/13.jpg" target="_blank" rel="noopener"><img src="../img/pm/13.jpg" alt="申込みの選択の画面" loading="lazy"></a><figcaption>申込みの選択の画面</figcaption></figure></div></section><section class="step" id="step12"><div class="txt"><p class="sn">STEP 12</p><h2>申込書を送って自動審査を待つ</h2><ul class="do"><li>「同意のうえ、申込書ダウンロードと審査申し込みを行う」を押す</li><li>続けて「自動審査を行う」を押す</li><li>結果が出るまで待つ。表示は「審査中」「お見送り」「自動可決」のどれか</li></ul><table class="res"><thead><tr><th>表示</th><th>次にやること</th></tr></thead><tbody><tr><th>審査中</th><td>翌日12時以降に、「プレミアオートクレジット」の審査回答に結果が出る（3-7）</td></tr><tr><th>自動可決</th><td>可決なので、そのまま共有する（自動可決はほとんどない）</td></tr><tr><th>お見送り</th><td>否決。単元7の順番どおり、次の信販会社（USS・リローン）に進む</td></tr></tbody></table></div><div class="pic"><figure><a href="../img/pm/14.jpg" target="_blank" rel="noopener"><img src="../img/pm/14.jpg" alt="申込書ダウンロードと送信の画面" loading="lazy"></a><figcaption>申込書ダウンロードと送信の画面</figcaption></figure></div></section>
+ <section class="next"><h2>終わったら</h2><ul>
+  <li>収入証明がある方は、USSの仮審査も同時に申し込む（<a href="../d/9.html#uss">USSの手順</a>）</li>
+  <li>翌日に結果を確認する。どちらかが可決なら報告して終了（<a href="../manual.html#s3-7">3-7</a>）</li>
+  <li>両方否決ならリローンへ進む（<a href="../d/9.html#reloan">リローンの手順</a>）</li>
+ </ul></section>
+ <p class="src">元にした資料：審査マニュアル《プレミア、USS、リローン》。画面は資料から切り出したもので、入力例は架空です。金額の入れ方は、12/1に統一したやり方（業販価格×1.1＋115万円−26万円、13.9%、72回）にしています。</p>
+</div></main>
+</body></html>
